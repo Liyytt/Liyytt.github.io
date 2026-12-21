@@ -90,7 +90,7 @@
 
   /* ---------------- Ticker ---------------- */
   if (hasWorks) {
-    var TICKER = "PLAYABLE WORKS  \u2715  UNITY WEBGL  \u2715  HCI RESEARCH  \u2715  PROTOTYPING  \u2715  GAME DESIGN  \u2715  LEVEL DESIGN  \u2715  ";
+    var TICKER = "HCI  \u2715  Unity  \u2715  Unreal Engine  \u2715  Design  \u2715  ";
     $$("[data-ticker]").forEach(function (el) { el.textContent = TICKER + TICKER; });
     show($("#ticker"), true);
   }
