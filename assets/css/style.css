@@ -39,6 +39,7 @@ button { font: inherit; color: inherit; }
 ::selection { background: var(--accent); color: #fff; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 .wrap { width: var(--wrap); margin-inline: auto; }
+[hidden] { display: none !important; }
 
 .skip {
   position: absolute; left: -9999px; top: 8px; z-index: 100;
@@ -229,6 +230,17 @@ button { font: inherit; color: inherit; }
 /* ---------------- Footer ---------------- */
 .site-footer { margin-top: clamp(84px, 10vw, 140px); padding: 26px 0 40px; border-top: 1px solid var(--ink); }
 .site-footer__in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 16px; font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: var(--muted); }
+
+/* ---------------- 首页暂无栏目时：首屏撑满一屏 ---------------- */
+body.is-minimal .hero {
+  display: flex; align-items: center;
+  min-height: calc(100vh - 68px - 86px);
+  min-height: calc(100svh - 68px - 86px);
+  padding: 40px 0;
+}
+body.is-minimal .hero > .wrap { width: var(--wrap); }
+body.is-minimal .hero__title { margin: 28px 0 40px; font-size: clamp(48px, 12vw, 132px); line-height: 1; letter-spacing: -.045em; }
+body.is-minimal .site-footer { margin-top: 0; }
 
 /* ---------------- Reveal ---------------- */
 [data-reveal] { opacity: 0; transform: translateY(20px); transition: opacity .8s ease var(--d, 0ms), transform .8s var(--ease) var(--d, 0ms); }

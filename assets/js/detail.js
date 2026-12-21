@@ -36,9 +36,9 @@
       if (works[i].id === id) { idx = i; break; }
     }
   }
-  // 未知 id 或页面结构不对：回到首页的作品区
+  // 未知 id、没有作品或页面结构不对：回到首页
   if (idx < 0 || idx >= works.length || !$("edFrame")) {
-    window.location.replace("index.html#works");
+    window.location.replace("index.html");
     return;
   }
 

@@ -3,26 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>你的名字 · 作品集 | 技术 · 游戏 · 人机交互</title>
-  <meta name="description" content="技术 / 游戏 / 人机交互方向的作品集：可在线试玩的 Web 游戏、交互原型与实验文档。">
+  <title>LiYuTing · 作品集</title>
+  <meta name="description" content="LiYuTing 的个人作品集，方向：GAMES · HCI。">
   <meta name="theme-color" content="#f1eee6">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e0421f'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23f3f1ea'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body id="top">
-  <a class="skip" href="#works">跳到作品</a>
-
   <header class="site-header" id="siteHeader">
     <div class="wrap site-header__in">
       <a class="brand" href="#top" aria-label="回到顶部">
         <span class="brand__mark" aria-hidden="true"></span>
-        <span id="brandName">你的名字</span>
+        <span id="brandName">LiYuTing</span>
       </a>
       <nav class="nav" aria-label="主导航">
-        <a class="nav__link" href="#works">作品</a>
-        <a class="nav__link" href="#docs">文档</a>
-        <a class="nav__link" href="#about">关于</a>
-        <a class="btn btn--ghost btn--sm nav__gh" id="navGithub" href="https://github.com/yourname" target="_blank" rel="noopener">
+        <a class="nav__link" href="#works" data-nav="works" hidden>作品</a>
+        <a class="nav__link" href="#docs" data-nav="docs" hidden>文档</a>
+        <a class="nav__link" href="#about" data-nav="about" hidden>关于</a>
+        <a class="btn btn--ghost btn--sm nav__gh" id="navGithub" href="https://github.com/Liyytt" target="_blank" rel="noopener" hidden>
           <span>GitHub</span>
           <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 10.5L10.5 3.5M10.5 3.5H5M10.5 3.5V9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
@@ -32,48 +30,48 @@
 
   <main>
     <!-- ============ Hero ============ -->
-    <section class="hero">
+    <section class="hero" id="hero">
       <div class="wrap">
-        <p class="hero__eyebrow">
+        <p class="hero__eyebrow" id="heroEyebrow" hidden>
           <span class="pulse" aria-hidden="true"></span>
-          <span id="heroRole">TECH · GAMES · HCI</span>
+          <span id="heroRole"></span>
           <span class="hero__loc" id="heroLoc"></span>
         </p>
         <h1 class="hero__title" id="heroTitle"></h1>
-        <div class="hero__row">
-          <p class="hero__intro" id="heroIntro"></p>
+        <div class="hero__row" id="heroRow">
+          <p class="hero__intro" id="heroIntro" hidden></p>
           <div class="hero__cta">
-            <a class="btn btn--primary" href="#works">
+            <a class="btn btn--ghost" id="heroWorks" href="#works" hidden>
               <span>查看作品</span>
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 2.5v9M3.2 7.8L7 11.5l3.8-3.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="btn btn--ghost" id="heroResume" href="docs/resume.pdf" target="_blank" rel="noopener">
+            <a class="btn btn--primary" id="heroGithub" href="#" target="_blank" rel="noopener" hidden>
+              <span>GitHub</span>
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 10.5L10.5 3.5M10.5 3.5H5M10.5 3.5V9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn--ghost" id="heroResume" href="#" target="_blank" rel="noopener" hidden>
               <span>查看简历</span>
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 10.5L10.5 3.5M10.5 3.5H5M10.5 3.5V9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
           </div>
         </div>
-        <ul class="hero__meta">
-          <li><span class="meta__k">方向</span><span class="meta__v">游戏开发 · 人机交互 · 交互原型</span></li>
-          <li><span class="meta__k">状态</span><span class="meta__v" id="metaStatus"></span></li>
-          <li><span class="meta__k">联系</span><a class="meta__v meta__link" id="metaEmail" href="#"></a></li>
-        </ul>
+        <ul class="hero__meta" id="heroMeta" hidden></ul>
       </div>
     </section>
 
-    <div class="ticker" aria-hidden="true">
+    <div class="ticker" aria-hidden="true" id="ticker" hidden>
       <div class="ticker__track">
         <div class="ticker__group" data-ticker></div>
         <div class="ticker__group" data-ticker></div>
       </div>
     </div>
 
-    <!-- ============ 作品 ============ -->
-    <section class="section" id="works">
+    <!-- ============ 作品（有内容时才显示） ============ -->
+    <section class="section" id="works" hidden>
       <div class="wrap">
         <header class="sec-head">
           <div class="sec-head__l">
-            <span class="sec-index">01</span>
+            <span class="sec-index"></span>
             <h2>精选作品</h2>
           </div>
           <p class="sec-desc">游戏、交互原型与硬件装置。点开卡片进入项目页：有实机可玩的，在页面里直接加载运行，不用跳出站点。</p>
@@ -82,12 +80,12 @@
       </div>
     </section>
 
-    <!-- ============ 文档 ============ -->
-    <section class="section" id="docs">
+    <!-- ============ 文档（有内容时才显示） ============ -->
+    <section class="section" id="docs" hidden>
       <div class="wrap">
         <header class="sec-head">
           <div class="sec-head__l">
-            <span class="sec-index">02</span>
+            <span class="sec-index"></span>
             <h2>文档与报告</h2>
           </div>
           <p class="sec-desc">简历、实验报告、设计文档。PDF 与网页都可以直接在线打开，也可以另存下载。</p>
@@ -96,26 +94,23 @@
       </div>
     </section>
 
-    <!-- ============ 关于 ============ -->
-    <section class="section" id="about">
+    <!-- ============ 关于我（有内容时才显示） ============ -->
+    <section class="section" id="about" hidden>
       <div class="wrap">
         <header class="sec-head">
           <div class="sec-head__l">
-            <span class="sec-index">03</span>
+            <span class="sec-index"></span>
             <h2>关于我</h2>
           </div>
           <p class="sec-desc">在做的事情、常用的工具，以及怎么找到我。</p>
         </header>
         <div class="about">
           <div>
-            <p class="about__lead">好的交互既要有<em>可玩性</em>，也要有<em>可验证的依据</em>。</p>
-            <div class="about__text">
-              <p>我关注游戏与人机交互的交叉地带：一边把想法快速做成能上手玩的原型，一边用实验、访谈和可用性测试去检验它到底好不好用。</p>
-              <p>这个站点里的每个游戏都可以直接在浏览器里运行，每份文档都记录了设计背后的取舍。如果你在做类似方向的项目，欢迎来信交流。</p>
-            </div>
+            <p class="about__lead" id="aboutLead" hidden></p>
+            <div class="about__text" id="aboutBody" hidden></div>
           </div>
           <div>
-            <div class="skills" id="skills"></div>
+            <div class="skills" id="skills" hidden></div>
             <ul class="contacts" id="contacts"></ul>
           </div>
         </div>
@@ -125,13 +120,12 @@
 
   <footer class="site-footer">
     <div class="wrap site-footer__in">
-      <span>© <span id="year">2026</span> <span id="footName">你的名字</span> · 作品集</span>
-      <span>Hand-coded with HTML / CSS / JS · Hosted on GitHub Pages</span>
+      <span>© <span id="year">2026</span> <span id="footName">LiYuTing</span></span>
     </div>
   </footer>
 
   <noscript>
-    <p style="padding:24px;text-align:center;font-family:sans-serif">这个作品集需要开启 JavaScript 才能显示作品与文档列表。</p>
+    <p style="padding:24px;text-align:center;font-family:sans-serif">这个页面需要开启 JavaScript 才能正常显示内容。</p>
   </noscript>
 
   <script src="assets/js/data.js"></script>
