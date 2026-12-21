@@ -1,0 +1,14 @@
+# WorkBuddy / 本机临时文件（不发布到站点）
+.workbuddy/
+style-refs/
+*.miora
+_shots/
+_chk/
+
+# 系统文件
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# 临时工具与凭据（不要提交）
+_tools/

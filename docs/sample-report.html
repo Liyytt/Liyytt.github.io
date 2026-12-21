@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>示例报告 · 基于网页瞄准任务的 Fitts 定律验证</title>
+<style>
+  body { margin: 0; background: #f3f1ea; color: #1a1c22; font: 16px/1.9 "Songti SC", "Noto Serif SC", Georgia, "SimSun", serif; }
+  .bar { position: sticky; top: 0; background: rgba(243, 241, 234, .94); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid #d9d5c9; padding: 13px 20px; text-align: center; font: 13px/1.5 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; color: #6d6f79; }
+  .bar b { color: #2b4bff; font-weight: 600; }
+  main { width: min(760px, 100% - 40px); margin: 0 auto; padding: 52px 0 96px; }
+  .tag { font: 12px/1 ui-monospace, Consolas, monospace; letter-spacing: .14em; color: #2b4bff; }
+  h1 { margin: 14px 0 10px; font-size: clamp(28px, 4vw, 40px); line-height: 1.3; letter-spacing: -.01em; }
+  .meta { margin: 0 0 34px; padding-bottom: 18px; border-bottom: 1px solid #1a1c22; font: 13px/1.6 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; color: #6d6f79; }
+  h2 { margin: 40px 0 12px; font-size: 20px; }
+  p { margin: 0 0 14px; text-indent: 2em; }
+  .note { margin: 0 0 8px; padding: 14px 18px; border: 1px solid #d9d5c9; border-left: 3px solid #2b4bff; background: #fbfaf6; text-indent: 0; font: 14px/1.8 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; color: #3c3e47; }
+  table { width: 100%; margin: 18px 0 8px; border-collapse: collapse; font: 14px/1.6 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+  th, td { padding: 10px 8px; border-bottom: 1px solid #d9d5c9; text-align: left; }
+  th { border-bottom-color: #1a1c22; font-weight: 600; }
+  th.num, td.num { text-align: right; font-family: ui-monospace, Consolas, monospace; }
+  .cap { margin: 0 0 18px; text-indent: 0; font: 13px/1.6 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; color: #6d6f79; }
+  figure { margin: 22px 0 10px; }
+  .row { display: flex; align-items: center; gap: 10px; margin: 9px 0; font: 13px/1.4 "Segoe UI", "PingFang SC", sans-serif; }
+  .row span { width: 64px; color: #6d6f79; }
+  .row i { display: block; height: 14px; border-radius: 3px; background: #2b4bff; }
+  .row b { font: 12px ui-monospace, Consolas, monospace; }
+  .back { display: inline-block; margin-top: 44px; font: 14px "Segoe UI", "PingFang SC", sans-serif; color: #1a1c22; }
+</style>
+</head>
+<body>
+<div class="bar">示例文档 · 这是占位内容，替换成你自己的报告即可 · <b>docs/sample-report.html</b></div>
+<main>
+  <span class="tag">实验报告 / 示例</span>
+  <h1>基于网页瞄准任务的 Fitts 定律验证</h1>
+  <p class="meta">作者：你的名字 · 2026 年 · 交互技术课程项目</p>
+
+  <p class="note">说明：本页是一份排版好的示例文档，用来演示文档在你的作品集里如何展示。你可以直接复制这个 HTML 的样式写新报告，也可以删掉它、换成自己的 PDF。</p>
+
+  <h2>摘要</h2>
+  <p>本研究把经典的 Fitts 定律范式做成一个约 30 秒可完成的网页小游戏（Aim Lab Web），记录目标尺寸变化时的命中耗时。8 名被试的初步数据显示：目标越小，平均命中耗时越长，趋势与 Fitts 定律的预测方向一致。</p>
+
+  <h2>1　背景</h2>
+  <p>Fitts 定律描述了「移动到目标所需时间」与目标距离、目标宽度之间的关系：目标越远、越小，耗时越长。传统实验依赖实验室设备，我们想知道：一个在浏览器里就能玩的小任务，能否在保持趣味性的同时，捕捉到同样的规律。</p>
+
+  <h2>2　方法</h2>
+  <p>被试在网页中依次点击 8 个随机出现的目标，目标分为大、中、小三种尺寸，系统记录每个目标的命中耗时与失误次数。正式实验前提供 2 次练习试次。</p>
+  <table>
+    <thead><tr><th>条件</th><th>目标半径（相对屏幕短边）</th><th class="num">目标数</th><th class="num">试次数</th></tr></thead>
+    <tbody>
+      <tr><td>大</td><td>8.5%</td><td class="num">3</td><td class="num">8</td></tr>
+      <tr><td>中</td><td>5.8%</td><td class="num">3</td><td class="num">8</td></tr>
+      <tr><td>小</td><td>3.8%</td><td class="num">2</td><td class="num">8</td></tr>
+    </tbody>
+  </table>
+  <p class="cap">表 1　实验条件设置（以上为示例数据）</p>
+
+  <h2>3　结果</h2>
+  <figure>
+    <div class="row"><span>大目标</span><i style="width:42%"></i><b>412 ms</b></div>
+    <div class="row"><span>中目标</span><i style="width:58%"></i><b>567 ms</b></div>
+    <div class="row"><span>小目标</span><i style="width:79%"></i><b>781 ms</b></div>
+  </figure>
+  <p class="cap">图 1　三种尺寸目标的平均命中耗时（示例数据，仅用于展示排版）</p>
+  <p>大、中、小目标上的平均命中耗时依次上升，命中率则从 96% 下降到 84%。这与 Fitts 定律的方向一致：尺寸缩小时，落点的不确定性增加，被试需要更长的视觉—运动调整时间。</p>
+
+  <h2>4　讨论</h2>
+  <p>把实验包装成小游戏降低了参与门槛，但也引入了「抢时间」的动机偏差；后续版本可以把「准确优先」和「速度优先」作为两种指导语分开比较，并扩大样本量。</p>
+
+  <a class="back" href="../index.html#works">← 返回作品集</a>
+</main>
+</body>
+</html>
