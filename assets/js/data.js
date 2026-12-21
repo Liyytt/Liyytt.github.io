@@ -47,7 +47,58 @@ window.PORTFOLIO = {
   //    links     额外链接：[{ label: "实验报告", url: "docs/xxx.html" }]
   //    detail    详情页内容：lede 导语 / alt 副标题小字 / facts 参数表 / about 正文 /
   //              controls 操作表 / shots 截图条 / quote 引语 / frameImg 封面截图 等
-  works: [],
+  works: [
+    {
+      id: "everything-is-a-drum",
+      title: "万物皆鼓 / Everything is a Drum",
+      role: "独立开发",
+      category: "游戏 / Unity WebGL",
+      year: "2026",
+      summary: "一款安静的水彩节奏解谜：把杯垫、玻璃杯、闹钟等日常物件摆上鼓垫，让整个房间变成乐器。24 个手绘房间、82 种物件，每件都有自己的材质音色。",
+      tags: ["Unity", "WebGL", "节奏解谜", "水彩", "HCI"],
+      cover: "https://img.itch.zone/aW1nLzM0NDExMTU1LnBuZw==/315x250%23c/Noo%2FzF.png",
+      play: {
+        url: "https://itch.io/embed/5692809",
+        page: "https://liyytt.itch.io/everything-is-a-drum",
+        ratio: "16 / 10",
+        size: "网页即玩",
+        note: "建议桌面端鼠标游玩，点击画面开启声音"
+      },
+      detail: {
+        en: "Everything is a Drum",
+        lede: "把日常物件变成乐器——杯垫是鼓垫，玻璃杯、马克杯、闹钟、罐头都是鼓。读懂房间、摆好道具、听准节奏，让整个房间演奏起来。",
+        alt: "水彩节奏解谜 · 2026",
+        meta: ["独立开发", "Unity / WebGL"],
+        facts: [
+          ["平台", "Web · HTML5"],
+          ["引擎", "Unity"],
+          ["类型", "节奏 / 解谜"],
+          ["年份", "2026"],
+          ["操作", "鼠标"]
+        ],
+        about: [
+          "《万物皆鼓》是一款安静的水彩节奏解谜游戏。每个关卡都是家里的一角——厨房窗台、维修铺、孩子的房间、水槽边。物件不是采样：玻璃、陶瓷、金属、木头、塑料各有自己的起音、延音、回弹与破碎阈值。",
+          "观察房间里的鼓垫、木盘里的道具和时间轴上的目标节奏，把合适的物件拖到合适的鼓垫上。按下 Goal Demo 听目标节奏，再按节奏和力度敲击鼓垫；留白处要轻，重拍要用力。"
+        ],
+        controls: [
+          ["鼠标左键", "拖拽物件 / 按下按钮"],
+          ["点击鼓垫", "敲击演奏"],
+          ["顶栏", "设置 / 关卡 / 重置 / 旋律开关"],
+          ["时间轴", "Loop 循环"]
+        ],
+        shots: [
+          { img: "https://img.itch.zone/aW1hZ2UvNTY5MjgwOS8zNDQxMjgxOS5wbmc=/347x500/mOX%2FR6.png", label: "01", caption: "水彩房间与鼓垫" },
+          { img: "https://img.itch.zone/aW1hZ2UvNTY5MjgwOS8zNDQxMjgzNS5wbmc=/347x500/a0oPHo.png", label: "02", caption: "物件与节奏时间轴" }
+        ],
+        quote: "节奏本身就是谜题——先听两遍，再动手。",
+        quoteBy: "新玩家提示",
+        frameImg: "https://img.itch.zone/aW1nLzM0NDExMTU1LnBuZw==/315x250%23c/Noo%2FzF.png",
+        frameTag: "实机画面 / IN-BROWSER",
+        frameCaption: "图 01 — 游戏封面",
+        frameNote: "网页即玩 · 建议桌面端鼠标游玩"
+      }
+    }
+  ],
 
   // ---------------- 文档列表 ----------------
   //  每一项：{ type: "简历" | "报告" | "论文" | "文档", title: "标题", excerpt: "一句说明", year: "2026", url: "docs/xxx.pdf" }
