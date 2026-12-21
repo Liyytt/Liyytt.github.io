@@ -58,7 +58,7 @@ window.PORTFOLIO = {
       tags: ["Unity", "WebGL", "节奏解谜", "水彩", "HCI"],
       cover: "https://img.itch.zone/aW1nLzM0NDExMTU1LnBuZw==/315x250%23c/Noo%2FzF.png",
       play: {
-        url: "https://itch.io/embed/5692809",
+        url: "https://itch.io/embed-upload/21705976?color=EFE3CB",
         page: "https://liyytt.itch.io/everything-is-a-drum",
         ratio: "16 / 10",
         size: "网页即玩",
