@@ -60,9 +60,7 @@ window.PORTFOLIO = {
       play: {
         url: "https://itch.io/embed-upload/21705976?color=EFE3CB",
         page: "https://liyytt.itch.io/everything-is-a-drum",
-        ratio: "16 / 10",
-        size: "网页即玩",
-        note: "建议桌面端鼠标游玩，点击画面开启声音"
+        ratio: "16 / 10"
       },
       detail: {
         en: "Everything is a Drum",
@@ -91,11 +89,8 @@ window.PORTFOLIO = {
           { img: "https://img.itch.zone/aW1hZ2UvNTY5MjgwOS8zNDQxMjgzNS5wbmc=/347x500/a0oPHo.png", label: "02", caption: "物件与节奏时间轴" }
         ],
         quote: "节奏本身就是谜题——先听两遍，再动手。",
-        quoteBy: "新玩家提示",
         frameImg: "https://img.itch.zone/aW1nLzM0NDExMTU1LnBuZw==/315x250%23c/Noo%2FzF.png",
-        frameTag: "实机画面 / IN-BROWSER",
-        frameCaption: "图 01 — 游戏封面",
-        frameNote: "网页即玩 · 建议桌面端鼠标游玩"
+        frameTag: "实机画面 / IN-BROWSER"
       }
     }
   ],

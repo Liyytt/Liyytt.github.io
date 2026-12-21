@@ -88,21 +88,40 @@
   $("#heroMeta").innerHTML = metaHtml;
   show($("#heroMeta"), !!metaHtml);
 
-  /* ---------------- Ticker ---------------- */
+  /* ---------------- Ticker（无缝循环） ---------------- */
   if (hasWorks) {
     var TICKER = "HCI  \u2715  Unity  \u2715  Unreal Engine  \u2715  Design  \u2715  ";
-    $$("[data-ticker]").forEach(function (el) { el.textContent = TICKER + TICKER; });
+    var groups = $$("[data-ticker]");
+    var track = $(".ticker__track");
+
+    // 先显示再测量（隐藏元素 scrollWidth 为 0）
     show($("#ticker"), true);
+
+    // 单个循环单元必须铺满视口，否则滚动到后半段右侧会露出空白（看起来像"断了"）
+    function fillTicker() {
+      groups.forEach(function (el) { el.textContent = TICKER; });
+      var unit = groups[0].scrollWidth || 1;
+      var times = Math.min(40, Math.max(2, Math.ceil((window.innerWidth + 80) / unit)));
+      var text = new Array(times + 1).join(TICKER);
+      groups.forEach(function (el) { el.textContent = text; });
+      // 恒定速度，保证长内容也能匀速平滑循环
+      var groupW = groups[0].scrollWidth || 1;
+      track.style.animationDuration = (groupW / 55).toFixed(1) + "s";
+    }
+
+    fillTicker();
+    var resizeTimer;
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(fillTicker, 200);
+    });
   }
 
   /* ---------------- Works ---------------- */
   function coverHtml(w, i) {
     var num = ("0" + (i + 1)).slice(-2);
-    var ready = !!(w.play && w.play.url);
     var img = w.cover ? '<img class="work__img" src="' + esc(w.cover) + '" alt="" loading="lazy">' : "";
-    var badge = ready
-      ? '<span class="work__badge"><i></i>可在线试玩</span>'
-      : (w.badge ? '<span class="work__badge work__badge--ghost">' + esc(w.badge) + "</span>" : "");
+    var badge = w.badge ? '<span class="work__badge work__badge--ghost">' + esc(w.badge) + "</span>" : "";
     return (
       '<div class="work__cover">' +
         img +

@@ -79,11 +79,6 @@
   } else if (w.play) {
     ctaHtml += '<button class="cta" type="button" disabled><span>' + esc(w.play.pending || "试玩待上线") + "</span><span>—</span></button>";
   }
-  if (w.play) {
-    var note = [w.play.size, w.play.note].filter(Boolean).join(" · ");
-    if (w.play.page && play) note += (note ? " · " : "") + "也可在新窗口打开";
-    if (note) ctaHtml += '<p class="cta-note">' + esc(note) + "</p>";
-  }
   if ((w.links || []).length) {
     ctaHtml += '<ul class="side-links">' + w.links.map(function (l) {
       return '<li><a href="' + esc(l.url) + '" target="_blank" rel="noopener"><span>' + esc(l.label) + '</span><span>↗</span></a></li>';
@@ -128,9 +123,7 @@
 
   /* ---------------- 引语 ---------------- */
   if (d.quote) {
-    $("edQuote").innerHTML =
-      "<p>" + esc(d.quote) + "</p>" +
-      (d.quoteBy ? "<span>" + esc(d.quoteBy) + "</span>" : "");
+    $("edQuote").innerHTML = "<p>" + esc(d.quote) + "</p>";
     $("edQuote").hidden = false;
   }
 
@@ -150,7 +143,6 @@
   var frame = $("edFrame");
   var coverImg = d.frameImg || w.cover || "";
   var frameTag = d.frameTag || (play ? "实机画面 / IN-BROWSER" : "项目画面 / COVER");
-  var frameSize = (w.play && w.play.size) || "";
   var frameLabel = d.frameLabel || "";
   var frameTone = d.frameTone || 1;
   var ARROW = '<svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 10.5L10.5 3.5M10.5 3.5H5M10.5 3.5V9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -168,7 +160,6 @@
     '<div class="frame__cover tone-' + frameTone + (coverImg ? " has-img" : "") + '">' +
       (coverImg ? '<img class="frame__img" src="' + esc(coverImg) + '" alt="">' : "") +
       '<span class="frame__tag">' + esc(frameTag) + "</span>" +
-      (frameSize ? '<span class="frame__size">' + esc(frameSize) + "</span>" : "") +
       (frameLabel && !coverImg ? '<span class="frame__big" aria-hidden="true">' + esc(frameLabel) + "</span>" : "") +
       coverBtn +
     "</div>" +
@@ -178,9 +169,6 @@
       '<button class="fbtn" type="button" data-f="full">全屏</button>' +
       '<button class="fbtn" type="button" data-f="close">关闭试玩</button>' +
     "</div>";
-
-  $("edFigCap").textContent = d.frameCaption || "图 01 — 项目画面";
-  $("edFigNote").textContent = d.frameNote || (w.play ? [w.play.size, w.play.note].filter(Boolean).join(" · ") : "");
 
   function startPlay() {
     if (!play || frame.classList.contains("is-playing")) return;
