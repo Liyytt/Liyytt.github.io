@@ -120,7 +120,7 @@
   /* ---------------- Works ---------------- */
   function coverHtml(w, i) {
     var num = ("0" + (i + 1)).slice(-2);
-    var img = w.cover ? '<img class="work__img" src="' + esc(w.cover) + '" alt="" loading="lazy">' : "";
+    var img = w.cover ? '<img class="work__img" src="' + esc(w.cover) + '"' + (w.coverPos ? ' style="object-position:' + esc(w.coverPos) + '"' : "") + ' alt="" loading="lazy">' : "";
     var badge = w.badge ? '<span class="work__badge work__badge--ghost">' + esc(w.badge) + "</span>" : "";
     return (
       '<div class="work__cover">' +

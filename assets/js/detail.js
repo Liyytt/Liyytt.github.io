@@ -158,7 +158,7 @@
 
   frame.innerHTML =
     '<div class="frame__cover tone-' + frameTone + (coverImg ? " has-img" : "") + '">' +
-      (coverImg ? '<img class="frame__img" src="' + esc(coverImg) + '" alt="">' : "") +
+      (coverImg ? '<img class="frame__img" src="' + esc(coverImg) + '"' + (d.framePos ? ' style="object-position:' + esc(d.framePos) + '"' : "") + ' alt="">' : "") +
       '<span class="frame__tag">' + esc(frameTag) + "</span>" +
       (frameLabel && !coverImg ? '<span class="frame__big" aria-hidden="true">' + esc(frameLabel) + "</span>" : "") +
       coverBtn +
