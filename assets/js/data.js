@@ -121,6 +121,9 @@ window.PORTFOLIO = {
         page: "https://liyytt.itch.io/everything-is-a-drum",
         ratio: "16 / 10"
       },
+      links: [
+        { label: "itch.io 页面", url: "https://liyytt.itch.io/everything-is-a-drum" }
+      ],
       detail: {
         en: "Everything is a Drum",
         lede: "把日常物件变成乐器——杯垫是鼓垫，玻璃杯、马克杯、闹钟、罐头都是鼓。读懂房间、摆好道具、听准节奏，让整个房间演奏起来。",
