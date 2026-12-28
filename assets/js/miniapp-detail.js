@@ -182,8 +182,8 @@
       '<a href="miniapp.html?id=' + encodeURIComponent(next.id) + '">下一个 / ' + esc(next.title) + " →</a>";
   } else {
     $("mpFoot").innerHTML =
-      '<a href="index.html#miniapps">← 返回小程序列表</a>' +
+      '<a href="index.html#miniapps">← 返回 HCI 列表</a>' +
       "<span>" + esc((d.en || m.title || "").toUpperCase()) + " · " + esc(m.year || "") + "</span>" +
-      '<a href="index.html">返回作品集首页 →</a>';
+      '<a href="index.html">返回 Games 首页 →</a>';
   }
 })();
