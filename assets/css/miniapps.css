@@ -3,10 +3,10 @@
    与站点主色（米白纸面 + 朱红）保持统一，小程序区块用夜蓝 + 暖金做区隔
    ============================================================ */
 
-/* ---------------- 首页：小程序区块 ---------------- */
+/* ---------------- 首页：小程序区块（尺寸与作品卡片完全一致） ---------------- */
 .miniapps {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 28px;
 }
 
@@ -18,13 +18,13 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  padding: 18px;
+  padding: 0;
   border: 1px solid rgba(230, 196, 138, .34);
   border-radius: 20px;
   color: var(--mp-cream);
   background:
-    radial-gradient(90% 70% at 86% 0%, rgba(230, 196, 138, .16), transparent 62%),
-    radial-gradient(75% 65% at 0% 100%, rgba(86, 122, 196, .22), transparent 64%),
+    radial-gradient(90% 70% at 86% 0%, rgba(230, 196, 138, .12), transparent 62%),
+    radial-gradient(75% 65% at 0% 100%, rgba(86, 122, 196, .18), transparent 64%),
     var(--mp-bg);
   transition: transform .45s var(--ease), box-shadow .45s var(--ease), border-color .3s;
 }
@@ -38,11 +38,16 @@
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  border-radius: 12px;
-  border: 1px solid rgba(230, 196, 138, .22);
-  background: #0d1426;
+  color: #fff;
+  background:
+    radial-gradient(95% 95% at 82% 10%, rgba(230, 196, 138, .24), transparent 62%),
+    radial-gradient(70% 80% at 6% 104%, rgba(86, 122, 196, .22), transparent 60%),
+    #0d1426;
 }
 .miniapp-card__cover img {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -50,37 +55,40 @@
 }
 .miniapp-card:hover .miniapp-card__cover img { transform: scale(1.04); }
 
-.miniapp-card__badge {
+.miniapp-card__cat {
   position: absolute;
-  left: 12px;
-  top: 12px;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 11px;
-  border: 1px solid rgba(230, 196, 138, .45);
+  left: 18px;
+  top: 18px;
+  z-index: 2;
+  padding: 6px 11px;
+  border: 1px solid rgba(255, 255, 255, .22);
   border-radius: 999px;
-  background: rgba(11, 17, 32, .72);
+  background: rgba(10, 11, 15, .5);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   font: 11px/1.4 var(--mono, monospace);
   letter-spacing: .1em;
-  color: var(--mp-gold);
 }
-.miniapp-card__badge::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #8ad8a6;
-  box-shadow: 0 0 8px #8ad8a6;
+.miniapp-card__badge {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  z-index: 2;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--mp-gold);
+  color: var(--mp-bg);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, .5);
 }
 
 .miniapp-card__body {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 20px 8px 6px;
+  padding: 22px 24px 24px;
 }
 .miniapp-card__meta {
   display: flex;
@@ -92,11 +100,11 @@
   text-transform: uppercase;
 }
 .miniapp-card__title {
-  margin: 12px 0 6px;
-  font-size: 24px;
+  margin: 12px 0 8px;
+  font-size: 21px;
   font-weight: 600;
   line-height: 1.3;
-  letter-spacing: -.01em;
+  letter-spacing: -.015em;
 }
 .miniapp-card__title a {
   color: inherit;
@@ -105,50 +113,48 @@
 }
 .miniapp-card__title a:hover { color: var(--mp-gold); }
 .miniapp-card__tagline {
-  font-size: 14.5px;
-  line-height: 1.75;
-  color: rgba(245, 240, 228, .8);
+  font-size: 14px;
+  line-height: 1.8;
+  color: rgba(245, 240, 228, .78);
 }
 .miniapp-card__tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 18px 0 20px;
+  margin: 16px 0 22px;
 }
 .miniapp-card__tags li {
   padding: 4px 10px;
-  border: 1px solid rgba(230, 196, 138, .32);
+  border: 1px solid rgba(230, 196, 138, .3);
   border-radius: 999px;
-  font: 11px/1.5 var(--mono, monospace);
-  color: rgba(245, 240, 228, .78);
+  background: rgba(230, 196, 138, .06);
+  font: 11.5px/1.5 var(--mono, monospace);
+  color: rgba(245, 240, 228, .8);
 }
 .miniapp-card__foot {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
   margin-top: auto;
-  padding-top: 16px;
+  padding-top: 20px;
   border-top: 1px dashed rgba(230, 196, 138, .3);
 }
-.miniapp-card__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 14px;
-  border: 1px solid var(--mp-gold);
-  border-radius: 999px;
+.miniapp-card .btn {
+  border-color: rgba(230, 196, 138, .55);
   color: var(--mp-gold);
-  font-size: 13px;
-  text-decoration: none;
-  transition: background .25s, color .25s;
+  background: transparent;
 }
-.miniapp-card__cta:hover { background: var(--mp-gold); color: var(--mp-bg); }
-.miniapp-card__cta svg { transition: transform .25s var(--ease); }
-.miniapp-card__cta:hover svg { transform: translate(2px, -2px); }
+.miniapp-card .btn:hover { border-color: var(--mp-gold); background: rgba(230, 196, 138, .14); }
+.miniapp-card .btn--play {
+  border-color: var(--mp-gold);
+  color: var(--mp-bg);
+  background: var(--mp-gold);
+}
+.miniapp-card .btn--play:hover { color: var(--mp-bg); background: #f3d9ab; }
 .miniapp-card__hint {
   font: 11px var(--mono, monospace);
-  letter-spacing: .06em;
+  letter-spacing: .02em;
   color: rgba(245, 240, 228, .5);
 }
 
@@ -156,6 +162,19 @@
 body.miniapp-page .thumb { border-color: rgba(230, 196, 138, .5); background: #111a30; }
 body.miniapp-page .thumb b { color: #f5f0e4; }
 body.miniapp-page .frame { border-color: rgba(230, 196, 138, .45); background: #111a30; }
+
+.mp-preview { margin-top: 52px; }
+.mp-preview h3 { margin: 0 0 10px; font-size: 17px; font-weight: 600; }
+.mp-preview p { margin: 0 0 20px; font-size: 13.5px; line-height: 1.8; color: var(--muted); }
+.mp-preview__frame {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid rgba(230, 196, 138, .45);
+  border-radius: 16px;
+  background: #0d1426;
+  box-shadow: 0 26px 50px -32px rgba(12, 18, 38, .72);
+}
+.mp-preview__frame iframe { display: block; width: 100%; height: 100%; border: 0; }
 
 .miniapp-features {
   display: grid;
@@ -204,9 +223,8 @@ body.miniapp-page .frame { border-color: rgba(230, 196, 138, .45); background: #
 }
 .miniapp-copy-note.is-copied { color: var(--accent-ink, #c33a1a); }
 
-@media (max-width: 960px) {
-  .miniapps { grid-template-columns: 1fr; }
-}
 @media (max-width: 720px) {
+  .miniapps { grid-template-columns: 1fr; }
   .miniapp-features { grid-template-columns: 1fr; }
+  .miniapp-card__body { padding: 20px 18px 22px; }
 }

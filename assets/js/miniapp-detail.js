@@ -70,9 +70,14 @@
     "</div>";
 
   /* ---------------- 微信打开方式 ---------------- */
+  var copyText = m.wechat || m.title || "";
+  var copyLabel = m.wechat ? "复制小程序口令 · 打开" : "复制小程序名称 · " + (m.title || "");
+  var copyTip = m.wechat
+    ? "复制后发送给微信好友或文件传输助手，在微信中点击即可打开；也可微信搜一搜「" + (m.title || "") + "」"
+    : "复制后到微信「搜一搜」粘贴，即可打开小程序";
   var ctaHtml =
-    '<button class="cta" type="button" id="mpCopyBtn"><span>复制小程序名称 · ' + esc(m.title || "") + '</span><span>↗</span></button>' +
-    '<p class="miniapp-copy-note" id="mpCopyNote">复制后到微信「搜一搜」粘贴，即可打开小程序</p>';
+    '<button class="cta" type="button" id="mpCopyBtn"><span>' + esc(copyLabel) + '</span><span>↗</span></button>' +
+    '<p class="miniapp-copy-note" id="mpCopyNote">' + esc(copyTip) + "</p>";
   if ((m.links || []).length) {
     ctaHtml += '<ul class="side-links">' + m.links.map(function (l) {
       return '<li><a href="' + esc(l.url) + '" target="_blank" rel="noopener"><span>' + esc(l.label) + '</span><span>↗</span></a></li>';
@@ -83,9 +88,11 @@
   var copyBtn = $("mpCopyBtn");
   var copyNote = $("mpCopyNote");
   copyBtn.addEventListener("click", function () {
-    var text = m.title || "";
+    var text = copyText;
     function done() {
-      copyNote.textContent = "已复制「" + text + "」，去微信搜一搜即可打开";
+      copyNote.textContent = m.wechat
+        ? "已复制小程序口令，去微信聊天里点击即可打开「" + (m.title || "") + "」"
+        : "已复制「" + text + "」，去微信搜一搜即可打开";
       copyNote.classList.add("is-copied");
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -128,7 +135,22 @@
       (m.tags || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
   }
 
-  /* ---------------- 截图条 ---------------- */
+  /* ---------------- 手势与操作表 ---------------- */
+  var controls = pairs(d.controls);
+  if (controls.length) {
+    $("mpControls").innerHTML = controls.map(function (row) {
+      return "<li>" + esc(row[0]) + "<span>" + esc(row[1] || "") + "</span></li>";
+    }).join("");
+    $("mpControlsWrap").hidden = false;
+  }
+
+  /* ---------------- 在线 3D 预览 ---------------- */
+  if (m.preview) {
+    $("mpPreviewFrame").src = m.preview;
+    $("mpPreview").hidden = false;
+  }
+
+  /* ---------------- 参考图条 ---------------- */
   var shots = d.shots || [];
   if (shots.length) {
     $("mpShots").innerHTML = shots.map(function (s, i) {

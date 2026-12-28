@@ -159,7 +159,7 @@ window.PORTFOLIO = {
 
   // ---------------- 小程序（独立模块，由 assets/js/miniapps.js 渲染） ----------------
   //  每项：id 唯一英文标识（miniapp.html?id=<id>）/ title / subtitle / tagline /
-  //        role / category / year / cover / summary / tags / links / detail
+  //        role / category / year / cover / wechat / preview / summary / tags / links / detail
   miniapps: [
     {
       id: "christmas-palm-tree",
@@ -167,49 +167,69 @@ window.PORTFOLIO = {
       subtitle: "Christmas Palm Tree",
       tagline: "八棵会听掌风的 3D 圣诞树，用手掌点亮它",
       role: "独立开发",
-      category: "微信小程序 / 3D 手势互动",
+      category: "微信小程序 / 手写 WebGL",
       year: "2026",
-      cover: "assets/img/miniapps/christmas-palm-tree.png",
-      cardImg: "assets/img/miniapps/christmas-palm-tree-card.png",
-      summary: "八棵由光、松灯、光圈、星图、铅字、冰晶、彩窗与苹果织成的 3D 圣诞树，会听你的掌风。用手掌在镜头前轻轻一动，光就顺着枝丫亮起来。",
-      tags: ["微信小程序", "3D", "手势互动", "掌风", "圣诞"],
-      links: [],
+      badge: "NEW",
+      cover: "assets/img/miniapps/christmas-palm-tree-cover.png",
+      wechat: "#小程序://圣诞掌心树/zgNs1kgUCdqz2SI",
+      preview: "miniapps/jingle-christmas/preview.html",
+      summary: "八棵纯手写 WebGL 光雕圣诞树，用手掌在镜头前点亮：张掌展开、倾掌旋转、握拳收拢成星苞、OK 化作星尘聚成下一棵。零后端、零外部模型，摄像头画面只在本机识别手势。",
+      tags: ["微信小程序", "WebGL", "手势交互", "3D 光雕", "零后端"],
+      links: [
+        { label: "源码仓库", url: "https://github.com/Liyytt/jingle-christmas" }
+      ],
       detail: {
         en: "Christmas Palm Tree",
-        lede: "八棵由光、松灯、光圈、星图、铅字、冰晶、彩窗与苹果织成的 3D 树，会听你的掌风。把手掌伸向屏幕，风一过，树就亮了。",
-        alt: "微信小程序 · 3D 手势互动 · 2026",
-        meta: ["独立开发", "微信小程序"],
+        lede: "八棵纯手写 WebGL 光雕圣诞树 + 体感手势互动：张开手掌点亮、左右倾掌持续旋转、握拳收拢成星苞、OK 化作星尘聚成下一棵。摄像头画面只在本机识别手势，不拍摄、不上传、不保存。",
+        alt: "微信小程序 · 手写 WebGL · 2026",
+        meta: ["独立开发", "微信小程序", "手写 WebGL / TFJS"],
         facts: [
-          ["平台", "微信小程序"],
-          ["类型", "3D 手势互动"],
-          ["年份", "2026"],
-          ["玩法", "手掌 · 掌风点亮"],
-          ["内容", "八棵不同材质的 3D 圣诞树"]
+          ["平台", "微信小程序（v1.2.0 P0）"],
+          ["渲染", "纯手写 WebGL · GLSL ES 1.00"],
+          ["手势", "TFJS + MediaPipe Hands（本机识别）"],
+          ["内容", "八棵 3D 光雕圣诞树"],
+          ["架构", "零后端 · 零外部 CDN"],
+          ["年份", "2026"]
         ],
         about: [
-          "《圣诞掌心树》是一款在微信里打开就能玩的 3D 手势互动小程序。八棵圣诞树分别由光、松灯、光圈、星图、铅字、冰晶、彩窗与苹果织成，每一棵都有自己的质感与光色。",
-          "它不用按钮去「点」亮一棵树，而是把手掌当作风：在镜头前挥动、轻吹，树便随掌风亮起。其中「金弦光轨树」由二十二根光弦绕成竖琴，风一过就亮。再次进入时，可以从「继续上次的树」接着点亮未完的那一棵。",
-          "这是把节日氛围、掌风手势与 3D 光影揉在一起的一次小实验：希望点亮树的过程本身，就像在掌心捧住一小阵圣诞的风。"
+          "《圣诞掌心树》是一款原生微信小程序：把「星愿树种」里的八棵树做成实时 3D 光雕，全部支持体感手势，没有摄像头时也能用底部按钮与触屏完成同样动作。树永远点亮、常亮自转，周围有环绕光点、飘雪与随手光尘。",
+          "八棵树各有独立材质与掌风玩法：金弦光轨树（22 根螺旋光弦，掌风拨弦）、经典松灯树（松针裙摆与螺旋灯珠，掌风吹雪）、流萤散景树（约 330 片八边形光圈，吹散再弹回）、星图线网树（星点线框锥，光沿边流淌）、铅字诗行树（上千枚发光微字，掌风翻诗）、冰晶棱镜树（六角冰棱碎光）、彩窗琉璃树（彩窗玻璃亮波）、苹果礼盒树（灯丝与红苹果摇曳）。",
+          "工程上不引 three.js，列主序矩阵、GLSL 加色混合、无深度缓冲靠几何排序与画家算法，全部几何在初始化时构建；八棵树共用饰件与点云批次。手势识别全机型统一直连 TFJS + MediaPipe Hands（21 关键点纯 2D 几何分类），支持前置 / 后置镜头切换；识别失败或无摄像头自动降级为触控演示。附带主菜单、我的图鉴、存图（仅光树与暗夜背景 PNG）、≤60s 无声录屏、分享落地与「继续上次的树」回访记忆，全部数据只存本机。"
         ],
         features: [
-          ["八棵 3D 树", "光、松灯、光圈、星图、铅字、冰晶、彩窗与苹果，各成一树"],
-          ["掌风交互", "用手掌动作驱动光亮，不靠传统按钮点选"],
-          ["金弦光轨树", "二十二根光弦绕成的竖琴，风一过就亮"],
-          ["继续上次的树", "记住点亮的进度，下次从上次那棵继续"]
+          ["01 · 金弦光轨树", "22 根螺旋光弦 + 460 粒星屑 + 8 芒顶星 · 掌风拨弦"],
+          ["02 · 经典松灯树", "5 层松针裙摆 + 112 暖灯珠 + 红金球饰与礼盒 · 掌风吹雪"],
+          ["03 · 流萤散景树", "约 330 片八边形光圈按景深层叠 · 吹散光圈再弹回"],
+          ["04 · 星图线网树", "银白线框锥与发光星点 · 掌风点亮星图，光沿边流淌"],
+          ["05 · 铅字诗行树", "上千枚发光微字卷绕成诗行塔 · 掌风翻诗"],
+          ["06 · 冰晶棱镜树", "170 片六角冰棱 + 冷光星芒 + 霜雾 · 掌风碎冰"],
+          ["07 · 彩窗琉璃树", "11 层交错彩窗玻璃片与彩色星芒 · 掌风点亮彩窗"],
+          ["08 · 苹果礼盒树", "3 股暖金灯丝 + 红苹果与金铃 · 掌风摇苹果"]
         ],
         steps: [
-          "在微信中搜索「圣诞掌心树」或扫码打开小程序",
-          "按页面提示允许手势 / 摄像头相关权限",
-          "把手掌放到镜头前轻轻挥动或吹气，看树随掌风亮起",
-          "切换八棵不同材质的树，下次可从「继续上次的树」继续"
+          "复制小程序口令后发到微信聊天中点击打开，或在微信搜一搜「圣诞掌心树」",
+          "首次进入舞台按提示允许摄像头权限；拒绝权限或识别失败会自动进入触控演示",
+          "张掌点亮光树、左右扇动起掌风、倾掌持续旋转、握拳收拢、OK 消散换树",
+          "主菜单可查看「我的图鉴」、切换画质与镜头、存图 / 录屏 / 分享，下次从「继续上次的树」接着玩"
+        ],
+        controls: [
+          ["布 · 指尖朝上（保持约 0.3s）", "星苞展开成光树并点亮；左右快速扇动 = 掌风"],
+          ["布 · 朝左 / 朝右（倾角 ≥34°）", "触发后持续左旋 / 右旋，回正或换手势才缓缓停下"],
+          ["握拳", "树收拢成星苞，保持点亮"],
+          ["OK", "化作光屑消散，约 1.72s 后聚成下一棵树"],
+          ["触屏兜底", "双指放大展开 / 捏合收拢 / 单指左右滑动起掌风"],
+          ["底部五枚按钮", "布 · 拳 · ← 左旋 · → 右旋（长按持续旋转）· OK"]
         ],
         shots: [
-          { img: "assets/img/miniapps/christmas-palm-tree.png", label: "01", caption: "封面：八棵会听掌风的 3D 圣诞树" },
-          { img: "assets/img/miniapps/christmas-palm-tree-card.png", label: "02", caption: "小程序卡片与「继续上次的树」入口" }
+          { img: "assets/img/miniapps/christmas-palm-tree-cover.png", label: "01", caption: "金弦光轨树 · 22 根螺旋光弦与随手掌光" },
+          { img: "assets/img/miniapps/christmas-palm-tree-1.png", label: "02", caption: "经典松灯树 · 松针、暖灯珠与树下礼盒" },
+          { img: "assets/img/miniapps/christmas-palm-tree-2.png", label: "03", caption: "流萤散景树 · 八边形光圈层叠成树" },
+          { img: "assets/img/miniapps/christmas-palm-tree-3.png", label: "04", caption: "冰晶棱镜树 · 六角冰棱与冷光星芒" },
+          { img: "assets/img/miniapps/christmas-palm-tree-4.png", label: "05", caption: "彩窗琉璃树 · 交错彩窗玻璃与地面金尘" }
         ],
-        quote: "风一过就亮——用手掌点亮一棵属于你的圣诞树。",
-        frameImg: "assets/img/miniapps/christmas-palm-tree.png",
-        frameTag: "小程序封面 / WECHAT MINI PROGRAM"
+        quote: "张开手掌，风一过，一棵光做的树就在掌心亮起来。",
+        frameImg: "assets/img/miniapps/christmas-palm-tree-cover.png",
+        frameTag: "3D 光树实时渲染 / WEBGL"
       }
     }
   ],
