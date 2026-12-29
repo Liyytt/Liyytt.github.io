@@ -93,7 +93,14 @@ button { font: inherit; color: inherit; }
 }
 
 /* ---------------- Hero ---------------- */
-.hero { position: relative; padding: clamp(56px, 9vw, 118px) 0 clamp(48px, 6vw, 76px); overflow: hidden; }
+/* 首屏占满一屏：header 68px + hero + ticker 58px = 100svh，Games 从第二屏开始 */
+.hero {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center;
+  min-height: calc(100vh - 68px - 58px);
+  min-height: calc(100svh - 68px - 58px);
+  padding: 40px 0;
+}
 .hero::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
@@ -123,7 +130,11 @@ button { font: inherit; color: inherit; }
 .meta__link:hover { border-color: var(--ink); color: var(--accent); }
 
 /* ---------------- Ticker ---------------- */
-.ticker { margin: 4px 0; padding: 13px 0; background: var(--ink); color: var(--paper); overflow: hidden; transform: rotate(-1.1deg) scale(1.03); }
+.ticker {
+  height: 58px; display: flex; align-items: center;
+  background: var(--ink); color: var(--paper); overflow: hidden;
+  transform: rotate(-1.1deg) scale(1.03);
+}
 .ticker__track { display: flex; width: max-content; animation: ticker 52s linear infinite; }
 .ticker:hover .ticker__track { animation-play-state: paused; }
 .ticker__group { white-space: nowrap; font-family: var(--mono); font-size: 13px; letter-spacing: .12em; }
@@ -231,13 +242,7 @@ button { font: inherit; color: inherit; }
 .site-footer { margin-top: clamp(84px, 10vw, 140px); padding: 26px 0 40px; border-top: 1px solid var(--ink); }
 .site-footer__in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 16px; font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: var(--muted); }
 
-/* ---------------- 首页暂无栏目时：首屏撑满一屏 ---------------- */
-body.is-minimal .hero {
-  display: flex; align-items: center;
-  min-height: calc(100vh - 68px - 86px);
-  min-height: calc(100svh - 68px - 86px);
-  padding: 40px 0;
-}
+/* ---------------- 首页暂无栏目时：标题更大 ---------------- */
 body.is-minimal .hero > .wrap { width: var(--wrap); }
 body.is-minimal .hero__title { margin: 28px 0 40px; font-size: clamp(48px, 12vw, 132px); line-height: 1; letter-spacing: -.045em; }
 body.is-minimal .site-footer { margin-top: 0; }
