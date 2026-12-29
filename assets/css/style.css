@@ -93,12 +93,12 @@ button { font: inherit; color: inherit; }
 }
 
 /* ---------------- Hero ---------------- */
-/* 首屏占满一屏：header 68px + hero + ticker 58px = 100svh，Games 从第二屏开始 */
+/* 首屏占满一屏：header 68px + hero + ticker 58px + 下留白 60px = 100svh，Games 从第二屏开始 */
 .hero {
   position: relative; overflow: hidden;
   display: flex; align-items: center;
-  min-height: calc(100vh - 68px - 58px);
-  min-height: calc(100svh - 68px - 58px);
+  min-height: calc(100vh - 68px - 118px);
+  min-height: calc(100svh - 68px - 118px);
   padding: 40px 0;
 }
 .hero::before {
@@ -131,7 +131,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------------- Ticker ---------------- */
 .ticker {
-  height: 58px; display: flex; align-items: center;
+  height: 58px; margin-bottom: 60px; display: flex; align-items: center;
   background: var(--ink); color: var(--paper); overflow: hidden;
   transform: rotate(-1.1deg) scale(1.03);
 }
