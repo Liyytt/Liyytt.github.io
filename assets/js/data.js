@@ -34,7 +34,7 @@ window.PORTFOLIO = {
   //  每一项的字段（全部可选，常用项如下）：
   //    id        唯一英文标识，用于详情页地址 game.html?id=<id>
   //    title     "中文名 / English Name"：斜杠前是详情页大标题，斜杠后是衬线斜体副标题
-  //    role      担任角色，如 "独立开发"
+  //    role      担任角色（留空则不显示）
   //    category  分类，如 "游戏 / Unity WebGL"
   //    year      年份，如 "2026"
   //    summary   卡片上的一句话简介
@@ -53,7 +53,7 @@ window.PORTFOLIO = {
     {
       id: "origami-voyage",
       title: "折纸航迹 / Origami Voyage",
-      role: "独立开发",
+      role: "",
       category: "游戏 / Unity WebGL",
       year: "2026",
       badge: "NEW",
@@ -75,7 +75,7 @@ window.PORTFOLIO = {
         en: "Origami Voyage",
         lede: "在一片由纸张折叠而成的海上，读懂风、选对帆，把每一次逆风折成一条新的航线。没有战斗，没有倒计时，没有失败画面——只有你、风，和远处的海平线。",
         alt: "折纸帆船航行 · 2026",
-        meta: ["独立开发", "Unity / WebGL"],
+        meta: ["Unity / WebGL"],
         facts: [
           ["平台", "Web · HTML5"],
           ["引擎", "Unity 6 · URP"],
@@ -110,7 +110,7 @@ window.PORTFOLIO = {
     {
       id: "everything-is-a-drum",
       title: "万物皆鼓 / Everything is a Drum",
-      role: "独立开发",
+      role: "",
       category: "游戏 / Unity WebGL",
       year: "2026",
       summary: "一款安静的水彩节奏解谜：把杯垫、玻璃杯、闹钟等日常物件摆上鼓垫，让整个房间变成乐器。24 个手绘房间、82 种物件，每件都有自己的材质音色。",
@@ -128,7 +128,7 @@ window.PORTFOLIO = {
         en: "Everything is a Drum",
         lede: "把日常物件变成乐器——杯垫是鼓垫，玻璃杯、马克杯、闹钟、罐头都是鼓。读懂房间、摆好道具、听准节奏，让整个房间演奏起来。",
         alt: "水彩节奏解谜 · 2026",
-        meta: ["独立开发", "Unity / WebGL"],
+        meta: ["Unity / WebGL"],
         facts: [
           ["平台", "Web · HTML5"],
           ["引擎", "Unity"],
@@ -166,7 +166,7 @@ window.PORTFOLIO = {
       title: "圣诞掌心树",
       subtitle: "Christmas Palm Tree",
       tagline: "八棵会听掌风的 3D 圣诞树，用手掌点亮它",
-      role: "独立开发",
+      role: "",
       category: "微信小程序 / WebGL 3D",
       year: "2026",
       badge: "NEW",
@@ -180,7 +180,7 @@ window.PORTFOLIO = {
         en: "Christmas Palm Tree",
         lede: "八棵 WebGL 3D 光雕圣诞树 + 体感手势互动：张开手掌点亮、左右倾掌持续旋转、握拳收拢成星苞、OK 化作星尘聚成下一棵。摄像头画面只在本机识别手势，不拍摄、不上传、不保存。",
         alt: "微信小程序 · WebGL 3D · 2026",
-        meta: ["独立开发", "微信小程序", "WebGL / TFJS"],
+        meta: ["微信小程序", "WebGL / TFJS"],
         facts: [
           ["平台", "微信小程序（v1.2.0 P0）"],
           ["渲染", "WebGL · GLSL ES 1.00"],
