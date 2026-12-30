@@ -1,5 +1,5 @@
 /* ============================================================
-   小程序独立模块 —— 首页「小程序」区块渲染
+   HCI 独立模块 —— 首页作品卡片
    只读取 window.PORTFOLIO.miniapps，与 works / docs 模块互不耦合
    卡片结构与尺寸对齐作品卡片（.work）
    ============================================================ */
@@ -26,6 +26,10 @@
       ? '<img src="' + esc(m.cover) + '" alt="' + esc(m.title || "") + '" loading="lazy">'
       : "";
     var tags = (m.tags || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
+    var actions = m.play
+      ? '<a class="btn btn--play" href="' + esc(m.play) + '" target="_blank" rel="noopener">' + ICON_PLAY + '在线体验</a>' +
+        '<a class="btn btn--ghost btn--sm" href="' + href + '">作品详情与下载' + ICON_UP + '</a>'
+      : '<a class="btn btn--play" href="' + href + '">' + ICON_PLAY + '3D 预览</a>';
     var wechatBtn = m.wechat
       ? '<button type="button" class="btn btn--ghost btn--sm" data-copy="' + esc(m.wechat) + '">打开小程序' + ICON_UP + "</button>"
       : "";
@@ -42,8 +46,7 @@
           '<p class="miniapp-card__tagline">' + esc(m.summary || m.tagline || "") + "</p>" +
           (tags ? '<ul class="miniapp-card__tags">' + tags + "</ul>" : "") +
           '<div class="miniapp-card__foot">' +
-            '<a class="btn btn--play" href="' + href + '">' + ICON_PLAY + "3D 预览</a>" +
-            wechatBtn +
+            actions + wechatBtn +
           "</div>" +
         "</div>" +
       "</article>"

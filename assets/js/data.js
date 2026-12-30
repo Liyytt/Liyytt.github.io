@@ -4,7 +4,7 @@
 //
 //  说明：任何一块留空都会自动隐藏，不会留下空栏目。
 //    works 为空 → 首页不显示作品区、导航「作品」、跑马灯，首屏也不出现「查看作品」
-//    miniapps 为空 → 不显示小程序独立模块与导航「小程序」
+//    miniapps 为空 → 隐藏 HCI 区块与导航
 //    docs  为空 → 不显示文档区与导航「文档」
 //    about / aboutLead / skills / links 都为空 → 不显示「关于我」整块
 // ============================================================
@@ -157,10 +157,52 @@ window.PORTFOLIO = {
     }
   ],
 
-  // ---------------- 小程序（独立模块，由 assets/js/miniapps.js 渲染） ----------------
+  // ---------------- HCI（独立模块，由 assets/js/miniapps.js 渲染） ----------------
   //  每项：id 唯一英文标识（miniapp.html?id=<id>）/ title / subtitle / tagline /
-  //        role / category / year / cover / wechat / preview / summary / tags / links / detail
+  //        role / category / year / cover / play / offline / wechat / preview / summary / tags / links / detail
   miniapps: [
+    {
+      id: "shadow-play",
+      title: "影戏台",
+      subtitle: "Shadow Play",
+      role: "Web · 体感交互",
+      category: "互动皮影",
+      year: "2026",
+      badge: "1–4 人",
+      cover: "assets/img/miniapps/shadow-play.webp",
+      play: "miniapps/shadow-play/",
+      offline: {
+        url: "downloads/shadow-play-0.3.2.html",
+        name: "影戏台-离线完整版-0.3.2.html",
+        size: "68.1 MiB",
+        note: "单个 HTML 文件，保存后用电脑浏览器打开即可离线演出。手机遥控需另配本地服务。"
+      },
+      summary: "站在幕布前，抬手摘桃，或和同伴一起放飞孔明灯。一台摄像头捕捉每个人的动作，让观众成为操纵皮影的演员。",
+      tags: ["姿态识别", "传统皮影", "多人同台"],
+      detail: {
+        alt: "单机位多人互动皮影",
+        meta: ["HCI", "Web / MediaPipe"],
+        lede: "幕布前的观众，也是这场戏的演员。向前伸手，影人从枝头摘下仙桃。双手高举再放下，一盏孔明灯便飘向夜空。",
+        frameTag: "演出画面 / STAGE",
+        playNote: "建议在电脑上用 Chrome 或 Edge 体验。手动试玩无需摄像头，点击「开始交互」后才会请求相机权限。",
+        facts: [
+          ["输入", "摄像头 / 手动操控"],
+          ["人数", "1–4 人同台"],
+          ["舞台", "12 位影人 · 15 幅布景"],
+          ["识别", "浏览器本地处理"]
+        ],
+        about: [
+          "真人可以正对镜头，幕上的皮影始终以侧面示人。影人沿用自己的身段比例，关节随人的动作转动，低头、抬臂、迈步都保留皮影的造型。",
+          "一台摄像头同时取景，几位观众就能在同一幅布景里走动、相遇。每个人都可以挑选影人，也可以把选角交给随机分配。",
+          "姿态识别在本机完成。可以录下幕上的演出再回放，录像只包含舞台画面。"
+        ],
+        steps: [
+          "点「在线体验」打开影戏台。在「同台编排」中选择人数、影人和玩法。",
+          "选择「手动试玩」拖动影人关节，或点「开始交互」并允许使用摄像头，让全身进入画面。",
+          "摘仙桃时伸手触碰桃子，再把桃子送到篓子里。放孔明灯时双手高举，等灯出现后放下双手。"
+        ]
+      }
+    },
     {
       id: "christmas-palm-tree",
       title: "圣诞掌心树",

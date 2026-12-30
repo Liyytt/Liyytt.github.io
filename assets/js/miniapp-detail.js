@@ -1,5 +1,5 @@
 /* ============================================================
-   小程序独立模块 —— 详情页脚本（miniapp.html?id=<作品id>）
+   HCI 独立模块 —— 详情页脚本（miniapp.html?id=<作品id>）
    内容来自 window.PORTFOLIO.miniapps，与 game.html / detail.js 互不耦合
    ============================================================ */
 (function () {
@@ -40,9 +40,9 @@
   var d = m.detail || {};
 
   /* ---------------- 标题区 ---------------- */
-  document.title = m.title + (m.subtitle ? " / " + m.subtitle : "") + " · 小程序 · " + (p.name || "作品集");
+  document.title = m.title + (m.subtitle ? " / " + m.subtitle : "") + " · HCI · " + (p.name || "作品集");
   $("mpName").textContent = p.name || "";
-  $("mpIndex").textContent = "MINIAPP / NO. " + ("0" + (idx + 1)).slice(-2);
+  $("mpIndex").textContent = "HCI / NO. " + ("0" + (idx + 1)).slice(-2);
   $("mpMeta").innerHTML =
     (m.year ? "<b>" + esc(m.year) + "</b>" : "") +
     (d.meta || [m.role, m.category]).filter(Boolean).map(esc).join("<br>");
@@ -62,56 +62,71 @@
   /* ---------------- 封面 ---------------- */
   var coverImg = d.frameImg || m.cover || "";
   var frameTag = d.frameTag || "小程序封面 / WECHAT MINI PROGRAM";
-  $("mpFrame").style.setProperty("--ratio", "16 / 10");
+  $("mpFrame").style.setProperty("--ratio", m.play ? "16 / 9" : "16 / 10");
   $("mpFrame").innerHTML =
     '<div class="frame__cover tone-1' + (coverImg ? " has-img" : "") + '">' +
       (coverImg ? '<img class="frame__img" src="' + esc(coverImg) + '" alt="' + esc(m.title || "") + '">' : "") +
       '<span class="frame__tag">' + esc(frameTag) + "</span>" +
     "</div>";
 
-  /* ---------------- 微信打开方式 ---------------- */
-  var copyText = m.wechat || m.title || "";
-  var copyLabel = m.wechat ? "复制小程序口令 · 打开" : "复制小程序名称 · " + (m.title || "");
-  var copyTip = m.wechat
-    ? "复制后发送给微信好友或文件传输助手，在微信中点击即可打开；也可微信搜一搜「" + (m.title || "") + "」"
-    : "复制后到微信「搜一搜」粘贴，即可打开小程序";
-  var ctaHtml =
-    '<button class="cta" type="button" id="mpCopyBtn"><span>' + esc(copyLabel) + '</span><span>↗</span></button>' +
-    '<p class="miniapp-copy-note" id="mpCopyNote">' + esc(copyTip) + "</p>";
-  if ((m.links || []).length) {
-    ctaHtml += '<ul class="side-links">' + m.links.map(function (l) {
-      return '<li><a href="' + esc(l.url) + '" target="_blank" rel="noopener"><span>' + esc(l.label) + '</span><span>↗</span></a></li>';
-    }).join("") + "</ul>";
+  /* ---------------- 体验入口 ---------------- */
+  if (m.play) {
+    var online = '<a class="cta" href="' + esc(m.play) + '" target="_blank" rel="noopener"><span>在线体验</span><span>↗</span></a>' +
+      '<p class="cta-note">' + esc(d.playNote) + '</p>';
+    if (m.offline) {
+      online += '<ul class="side-links"><li><a href="' + esc(m.offline.url) + '" download="' + esc(m.offline.name) + '">' +
+        '<span>下载离线完整版</span><span>' + esc(m.offline.size) + ' ↓</span></a></li></ul>' +
+        '<p class="cta-note">' + esc(m.offline.note) + '</p>';
+    }
+    $("mpCta").innerHTML = online;
+  } else {
+    renderWechat();
   }
-  $("mpCta").innerHTML = ctaHtml;
 
-  var copyBtn = $("mpCopyBtn");
-  var copyNote = $("mpCopyNote");
-  copyBtn.addEventListener("click", function () {
-    var text = copyText;
-    function done() {
-      copyNote.textContent = m.wechat
-        ? "已复制小程序口令，去微信聊天里点击即可打开「" + (m.title || "") + "」"
-        : "已复制「" + text + "」，去微信搜一搜即可打开";
-      copyNote.classList.add("is-copied");
+  function renderWechat() {
+    var copyText = m.wechat || m.title || "";
+    var copyLabel = m.wechat ? "复制小程序口令 · 打开" : "复制小程序名称 · " + (m.title || "");
+    var copyTip = m.wechat
+      ? "复制后发送给微信好友或文件传输助手，在微信中点击即可打开；也可微信搜一搜「" + (m.title || "") + "」"
+      : "复制后到微信「搜一搜」粘贴，即可打开小程序";
+    var ctaHtml =
+      '<button class="cta" type="button" id="mpCopyBtn"><span>' + esc(copyLabel) + '</span><span>↗</span></button>' +
+      '<p class="miniapp-copy-note" id="mpCopyNote">' + esc(copyTip) + "</p>";
+    if ((m.links || []).length) {
+      ctaHtml += '<ul class="side-links">' + m.links.map(function (l) {
+        return '<li><a href="' + esc(l.url) + '" target="_blank" rel="noopener"><span>' + esc(l.label) + '</span><span>↗</span></a></li>';
+      }).join("") + "</ul>";
     }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, fallback);
-    } else {
-      fallback();
-    }
-    function fallback() {
-      var ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand("copy"); done(); }
-      catch (err) { copyNote.textContent = "请手动搜索「" + text + "」"; }
-      document.body.removeChild(ta);
-    }
-  });
+    $("mpCta").innerHTML = ctaHtml;
+
+    var copyBtn = $("mpCopyBtn");
+    var copyNote = $("mpCopyNote");
+    copyBtn.addEventListener("click", function () {
+      var text = copyText;
+      function done() {
+        copyNote.textContent = m.wechat
+          ? "已复制小程序口令，去微信聊天里点击即可打开「" + (m.title || "") + "」"
+          : "已复制「" + text + "」，去微信搜一搜即可打开";
+        copyNote.classList.add("is-copied");
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); done(); }
+        catch (err) { copyNote.textContent = "请手动搜索「" + text + "」"; }
+        document.body.removeChild(ta);
+      }
+    });
+  }
 
   /* ---------------- 关于 / 亮点 / 玩法 ---------------- */
   var about = (d.about && d.about.length ? d.about : [m.summary]).filter(Boolean);

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>影戏台 · 演出画面</title>
+    <link rel="icon" href="data:," />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body,
+      html {
+        height: 100%;
+        margin: 0;
+        background: black;
+        overflow: hidden;
+      }
+      body {
+        display: grid;
+        place-items: center;
+        color: #f7e4c3;
+        font:
+          16px 'Microsoft YaHei UI',
+          system-ui,
+          sans-serif;
+      }
+      main {
+        position: relative;
+        width: min(100vw, 150vh);
+        aspect-ratio: 3/2;
+        visibility: hidden;
+      }
+      canvas {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+      body[data-output='live'] main {
+        visibility: visible;
+      }
+      output {
+        position: absolute;
+        top: 5%;
+        left: 50%;
+        transform: translateX(-50%);
+        color: #ffeaca;
+        text-align: center;
+        max-width: 94%;
+        width: max-content;
+        font-size: clamp(14px, min(2.1vw, 3.15vh), 46px);
+        border: 1px solid #dabc85a6;
+        letter-spacing: 0.06em;
+        border-radius: 0.55em;
+        padding: 0.5em 1em;
+        line-height: 1.48;
+        background: #2a160dd9;
+      }
+      output:empty {
+        display: none;
+      }
+      p {
+        position: absolute;
+        max-width: 80vw;
+        text-align: center;
+        line-height: 1.8;
+      }
+      :fullscreen,
+      body[data-output='black'] {
+        cursor: none;
+      }
+    </style>
+  </head>
+  <body data-output="black">
+    <main><canvas width="1620" height="1080" aria-label="皮影演出"></canvas><output></output></main>
+    <p hidden>请在影戏台导演控制台点击「打开扩展屏」，再将新窗口移到投影屏。</p>
+    <script>
+      'use strict'
+      const canvas = document.querySelector('canvas'),
+        caption = document.querySelector('output')
+      const bitmapContext = canvas.getContext('bitmaprenderer')
+      const context = bitmapContext ? null : canvas.getContext('2d', { alpha: false })
+      let channel,
+        revision = -1,
+        black = true,
+        lastContact = 0
+      const cover = () => {
+        document.body.dataset.output = 'black'
+      }
+      const report = () => channel?.postMessage({ type: 'status', full: !!document.fullscreenElement })
+      function receive({ data }) {
+        lastContact = Date.now()
+        if (data.type === 'state') {
+          if (data.black || data.revision !== revision) cover()
+          if (!data.black && black) channel.postMessage({ type: 'redraw' })
+          black = data.black
+          revision = data.revision
+          if (caption.textContent !== data.caption) caption.textContent = data.caption
+          report()
+        } else if (data.type === 'frame') {
+          try {
+            if (!black && data.revision === revision) {
+              if (bitmapContext) bitmapContext.transferFromImageBitmap(data.bitmap)
+              else context.drawImage(data.bitmap, 0, 0, canvas.width, canvas.height)
+              document.body.dataset.output = 'live'
+            }
+          } catch {
+            cover()
+            channel.postMessage({ type: 'error' })
+          } finally {
+            data.bitmap.close()
+            channel.postMessage({ type: 'drawn', id: data.id })
+          }
+        } else if (data.type === 'end') {
+          black = true
+          cover()
+          channel.close()
+        }
+      }
+      function connect() {
+        if (!window.opener || !location.hash) {
+          document.querySelector('p').hidden = false
+          document.body.dataset.output = 'idle'
+          return
+        }
+        channel?.close()
+        const pair = new MessageChannel()
+        channel = pair.port1
+        channel.onmessage = receive
+        // Only the opener can bind this window. No shared room or LAN video stream.
+        window.opener.postMessage(
+          { type: 'shadow-stage-ready', code: location.hash.slice(1) },
+          location.origin === 'null' ? '*' : location.origin,
+          [pair.port2],
+        )
+      }
+      window.addEventListener('pageshow', connect)
+      window.addEventListener('pagehide', () => {
+        cover()
+        channel?.close()
+      })
+      setInterval(() => {
+        if (channel && (!window.opener || window.opener.closed || Date.now() - lastContact > 3500)) {
+          black = true
+          cover()
+        }
+      }, 700)
+      async function fullscreen() {
+        try {
+          if (document.fullscreenElement) await document.exitFullscreen()
+          else await document.documentElement.requestFullscreen()
+        } catch {
+          /* The director also provides the browser fullscreen shortcut. */
+        }
+      }
+      document.addEventListener('fullscreenchange', report)
+      document.addEventListener('dblclick', fullscreen)
+      document.addEventListener('keydown', (e) => {
+        if (!e.repeat && e.code === 'KeyF') {
+          e.preventDefault()
+          void fullscreen()
+        }
+      })
+    </script>
+  </body>
+</html>
