@@ -172,10 +172,10 @@ window.PORTFOLIO = {
       cover: "assets/img/miniapps/shadow-play.webp",
       play: "miniapps/shadow-play/",
       offline: {
-        url: "downloads/shadow-play-0.3.2.html",
-        name: "影戏台-离线完整版-0.3.2.html",
-        size: "68.1 MiB",
-        note: "单个 HTML 文件，保存后用电脑浏览器打开即可离线演出。手机遥控需另配本地服务。"
+        url: "downloads/shadow-play-0.3.2.zip",
+        name: "影戏台-Windows离线完整版-0.3.2.zip",
+        size: "ZIP · 35.3 MiB",
+        note: "Windows 版。请先完整解压，再双击「启动影戏台.cmd」。包内另含「手机扫码预览.cmd」和「手机联动.cmd」，仅手机联动需要 Node.js 22 或更高版本。"
       },
       summary: "站在幕布前，抬手摘桃，或和同伴一起放飞孔明灯。一台摄像头捕捉每个人的动作，让观众成为操纵皮影的演员。",
       tags: ["姿态识别", "传统皮影", "多人同台"],
